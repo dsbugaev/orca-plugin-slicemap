@@ -1,0 +1,64 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "slicemap",
+  "name": "Slicemap",
+  "version": "0.1.0",
+  "description": "Your Slicemap release in Orca's sidebar: stories by stage, the next story, and a Start button that opens a worktree with your agent on that story. Sign in through the browser; no keys to paste.",
+  "author": { "name": "dsbugaev", "url": "https://github.com/dsbugaev" },
+  "license": "MIT",
+  "repository": "https://github.com/dsbugaev/orca-plugin-slicemap",
+  "homepage": "https://slicemap.dev",
+  "icon": "assets/icon.png",
+  "cover": { "path": "assets/cover.png", "alt": "Slicemap: your release, next to your agents in Orca, with the Slicemap panel showing a release by stage." },
+  "screenshots": [
+    { "path": "assets/screenshots/release.png", "alt": "Slicemap in light and dark themes: project and map choices, release stages, next story with criteria and estimate, and Start buttons.", "caption": "Your release, by stage" },
+    { "path": "assets/screenshots/connect.png", "alt": "The Slicemap panel before sign-in with a Connect Slicemap button, and after sign-in choosing the Slicemap project for an Orca project.", "caption": "Sign in through the browser" },
+    { "path": "assets/screenshots/errors.png", "alt": "The Slicemap panel in light and dark themes explaining that a workspace is no longer available, with a Change workspaces button.", "caption": "Every problem names its fix" }
+  ],
+  "engines": { "orca": ">=1.4.273" },
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:create" },
+    { "kind": "agent:launch" }
+  ],
+  "contributes": {
+    "panels": [
+      { "id": "map", "title": "Slicemap", "icon": "layers", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "settings": [
+      {
+        "key": "appUrl",
+        "title": "Slicemap server",
+        "description": "Change only for a self-hosted Slicemap. Disconnect first.",
+        "type": "string",
+        "default": "https://app.slicemap.dev",
+        "maxLength": 2048,
+        "placeholder": "https://app.slicemap.dev"
+      },
+      {
+        "key": "agent",
+        "title": "Agent for new worktrees",
+        "description": "The agent Start offers first. You can pick another one in the Start row.",
+        "type": "string",
+        "default": "claude",
+        "enum": ["claude", "codex", "gemini", "opencode", "cursor", "copilot", "kimi", "grok", "qwen-code", "droid"],
+        "enumLabels": ["Claude Code", "Codex", "Gemini CLI", "OpenCode", "Cursor", "GitHub Copilot", "Kimi", "Grok", "Qwen Code", "Droid"]
+      },
+      {
+        "key": "startPrompt",
+        "title": "Start prompt",
+        "description": "Sent to the agent in the new worktree. {number}, {title} and {workspace} are filled in.",
+        "type": "string",
+        "multiline": true,
+        "maxLength": 4000,
+        "default": "Call the Slicemap tool slicemap_skill with name \"sm-walk\". Follow that skill for story {number} in workspace {workspace}."
+      }
+    ]
+  }
+}

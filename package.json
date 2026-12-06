@@ -1,0 +1,24 @@
+{
+  "name": "orca-plugin-slicemap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slicemap for Orca: your release in the sidebar and a Start button that opens a worktree with your agent on a story.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsbugaev/orca-plugin-slicemap.git"
+  },
+  "scripts": {
+    "vendor:zod": "esbuild scripts/zod-entry.js --bundle --format=esm --platform=neutral --outfile=lib/vendor/zod.mjs --legal-comments=inline --log-level=warning --banner:js=\"/*! zod 4.6.7, MIT License, Copyright (c) 2025 Colin McDonnell. Full text: lib/vendor/zod.LICENSE. Bundled by npm run vendor:zod. */\"",
+    "typecheck": "tsc -p .",
+    "test": "orca plugin test . --json",
+    "check": "tsc -p . && orca plugin validate . --json && orca plugin check . --json"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
